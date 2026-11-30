@@ -41,7 +41,7 @@ export default function Hero() {
                 >
                     <div className={styles.textStack}>
                         <span className={styles.badge}>
-                            Now at Nallurhalli, Bengaluru
+                            Now in Nallurhalli, Bengaluru
                         </span>
 
                         <div className={styles.heading}>
