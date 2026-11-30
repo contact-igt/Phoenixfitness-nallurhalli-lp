@@ -90,7 +90,7 @@ export default function Home() {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           className="flex h-12 w-12 items-center justify-center rounded-full bg-[#BB0D06] text-white shadow-2xl sm:h-14 sm:w-14"
-          aria-label="View Locations"
+          aria-label="View Nallurhalli Location"
         >
           <MapPin size={24} />
         </motion.a>

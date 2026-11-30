@@ -41,7 +41,7 @@ export default function Hero() {
                 >
                     <div className={styles.textStack}>
                         <span className={styles.badge}>
-                            Now at 5 Locations Across Bengaluru
+                            Now at Nallurhalli, Bengaluru
                         </span>
 
                         <div className={styles.heading}>
@@ -53,7 +53,7 @@ export default function Hero() {
                         </div>
 
                         <p className={styles.description}>
-                            BENGALURU&apos;S HIGHEST-ENERGY FITNESS TEMPLE. STEAM ROOMS, EXPERT BCA, AND UNYIELDING RESULTS.
+                            Nallurhalli HIGHEST-ENERGY FITNESS TEMPLE. STEAM ROOMS, EXPERT BCA, AND UNYIELDING RESULTS.
                         </p>
 
                     </div>

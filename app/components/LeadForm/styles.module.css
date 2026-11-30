@@ -118,12 +118,6 @@
     color: rgba(187, 13, 6, 0.4);
 }
 
-.inputRow {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-}
-
 .submitButton {
     width: 100%;
     background: #BB0D06;
@@ -193,11 +187,6 @@
         padding: 2.5rem 1.5rem;
     }
     
-    .inputRow {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-
     .formHeading {
         font-size: 1.75rem;
     }

@@ -39,7 +39,7 @@ export default function ThankYouPage() {
                     transition={{ delay: 0.3 }}
                     className={styles.heading}
                 >
-                    FREE TRIAL <span className={styles.highlight}>SECURED</span>
+                    ENQUIRY <span className={styles.highlight}>RECEIVED</span>
                 </motion.h1>
 
                 {/* Subheading */}
@@ -49,7 +49,7 @@ export default function ThankYouPage() {
                     transition={{ delay: 0.4 }}
                     className={styles.subheading}
                 >
-                    Welcome to Bengaluru&apos;s Highest-Energy Fitness Temple.
+                    Phoenix Fitness – Nallurhalli, Bengaluru
                 </motion.p>
 
                 {/* Message */}
@@ -59,8 +59,8 @@ export default function ThankYouPage() {
                     transition={{ delay: 0.5 }}
                     className={styles.message}
                 >
-                    <p>Your 1-Day Free pass without any commitment is now locked in. Our elite coordinators will contact you shortly to activate your access.</p>
-                    <p>Prepare to unleash your true potential at Phoenix Fitness.</p>
+                    <p>Thanks for your enquiry. Our Nallurhalli team will contact you to discuss the next steps.</p>
+                    <p>If you&apos;re interested in a one-day free trial, our team can help you arrange your visit.</p>
                 </motion.div>
 
                 {/* What's Next Section */}
@@ -75,22 +75,22 @@ export default function ThankYouPage() {
                         <div className={styles.step}>
                             <div className={styles.stepNumber}>1</div>
                             <div className={styles.stepContent}>
-                                <h3>Pass Activation</h3>
-                                <p>Our team will reach out within the hour to activate your trial pass</p>
+                                <h3>Hear From Our Team</h3>
+                                <p>The Nallurhalli team will follow up on your enquiry.</p>
                             </div>
                         </div>
                         <div className={styles.step}>
                             <div className={styles.stepNumber}>2</div>
                             <div className={styles.stepContent}>
-                                <h3>BCA Assessment</h3>
-                                <p>Get your baseline body metrics tracked with medical-grade tech</p>
+                                <h3>Discuss Your Goals</h3>
+                                <p>Talk with us about gym membership, personal training, or a free trial.</p>
                             </div>
                         </div>
                         <div className={styles.step}>
                             <div className={styles.stepNumber}>3</div>
                             <div className={styles.stepContent}>
-                                <h3>Experience the Pride</h3>
-                                <p>Visit any of our 5 locations and rise from the ashes</p>
+                                <h3>Plan Your Visit</h3>
+                                <p>Arrange a visit to Phoenix Fitness at Nallurhalli.</p>
                             </div>
                         </div>
                     </div>

@@ -1,5 +1,6 @@
 .section {
     padding: 5rem 0;
+    scroll-margin-top: 5rem;
     background-color: rgb(9, 9, 11);
 }
 
@@ -12,41 +13,6 @@
 .highlight {
     color: #BB0D06;
     font-style: italic;
-}
-
-.branchSelector {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: 1rem;
-    margin-bottom: 4rem;
-}
-
-.branchButton {
-    padding: 0.75rem 2rem;
-    border-radius: 0.125rem;
-    font-family: 'Anton', sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-size: 1.125rem;
-    transition: all 0.3s ease;
-    border: none;
-    border-bottom: 4px solid;
-    cursor: pointer;
-    background-color: rgb(24, 24, 27);
-    color: rgb(113, 113, 122);
-    border-color: rgb(39, 39, 42);
-    width: 100%;
-    overflow-wrap: anywhere;
-}
-
-.branchButton:hover {
-    background-color: rgb(39, 39, 42);
-}
-
-.branchButtonActive {
-    background-color: #BB0D06;
-    color: white;
-    border-color: rgb(127, 29, 29);
 }
 
 .rowHeading {
@@ -218,12 +184,6 @@
         padding: 0 1rem;
     }
 
-    .branchButton {
-        padding: 0.5rem 1rem;
-        font-size: 0.875rem;
-        letter-spacing: 0.05em;
-    }
-
     .card {
         padding: 1.5rem;
     }
@@ -323,12 +283,6 @@
 
     .container {
         padding: 0 1rem;
-    }
-
-    .branchButton {
-        font-size: 0.95rem;
-        padding: 0.65rem 1rem;
-        letter-spacing: 0.06em;
     }
 
     .gymGrid {

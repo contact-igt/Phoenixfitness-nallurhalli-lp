@@ -45,7 +45,7 @@ export default function Footer() {
                     <div className={styles.linksSection}>
                         <h5 className={styles.sectionTitle}>Navigation</h5>
                         <ul className={styles.linksList}>
-                            <li><a href="#locations" className={styles.link}>Our Branches</a></li>
+                            <li><a href="#locations" className={styles.link}>Other Branches</a></li>
                             <li><a href="#pricing" className={styles.link}>2025 Offers</a></li>
                             <li><a href="#transformations" className={styles.link}>Member Success</a></li>
                         </ul>
@@ -55,7 +55,7 @@ export default function Footer() {
                         <ul className={styles.contactList}>
                             <li className={styles.contactItem}>
                                 <a href="#locations" className={styles.link} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
-                                    LOCATIONS
+                                    NALLURHALLI
                                 </a>
                             </li>
                             <li className={styles.contactItem}>

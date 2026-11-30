@@ -48,8 +48,8 @@ export default function FormPage() {
 
                     <div className="mt-14 grid grid-cols-1 gap-8 border-t border-zinc-900/50 pt-12 md:mt-20 md:grid-cols-3 md:gap-12 md:pt-16">
                         <div className="text-center">
-                            <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">5 Locations</h4>
-                            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500 md:text-[10px] md:tracking-[0.4em]">Across Bengaluru</p>
+                            <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">Nallurhalli</h4>
+                            <p className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-500 md:text-[10px] md:tracking-[0.4em]">Whitefield, Bengaluru</p>
                         </div>
                         <div className="px-2 text-center md:border-x md:border-zinc-900/50 md:px-8">
                             <h4 className="mb-2 font-['Anton'] text-2xl uppercase italic md:text-3xl">Elite Support</h4>

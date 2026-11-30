@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Play, Pause } from 'lucide-react';
+import { Play, Pause } from 'lucide-react';
 import SectionHeading from '../SectionHeading/SectionHeading';
 import Button from '../Button/Button';
 import { TRANSFORMATIONS, type Transformation } from '@/app/data/constants';
@@ -134,12 +134,6 @@ export default function Transformations() {
                     <Button href="#hero-form" size="lg">
                         Start Your Transformation
                     </Button>
-                </div>
-
-                <div className={styles.ctaWrapper}>
-                    <a href="#" className={styles.cta}>
-                        View All 100+ Stories <ArrowRight size={24} />
-                    </a>
                 </div>
             </div>
         </section>

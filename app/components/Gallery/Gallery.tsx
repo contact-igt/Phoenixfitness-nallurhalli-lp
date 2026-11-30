@@ -19,7 +19,7 @@ export default function Gallery() {
     return (
         <section id="gallery" className={styles.section}>
             <div className={styles.container}>
-                <SectionHeading subtitle="Step inside the pride. A visual journey through our 5 locations.">
+                <SectionHeading subtitle="Explore the Phoenix Fitness gallery.">
                     The Phoenix <span className={styles.highlight}>Gallery</span>
                 </SectionHeading>
 

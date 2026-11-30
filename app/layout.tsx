@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Phoenix Fitness - Rise From The Ashes",
-  description: "Bengaluru's highest-energy fitness temple. 5 locations across Bengaluru with steam rooms, expert BCA, and unyielding results.",
+  title: "Phoenix Fitness Nallurhalli | Whitefield",
+  description: "Explore Phoenix Fitness in Nallurhalli, Whitefield. View gym memberships, personal training plans, and free trial options.",
 };
 
 export default function RootLayout({
