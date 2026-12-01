@@ -1,8 +1,6 @@
 import { NALLURHALLI } from "@/app/data/constants";
 import { UTM_FIELDS } from "@/app/data/utm";
 
-const appsScriptUrl = "https://script.google.com/macros/s/AKfycbzLlJeBBhtpNSWz4lRdUUBbLgsMmfe0m2QONz16sFjgC_TgKvHnQuNLUIL3eCFWMW9M3Q/exec";
-
 export async function POST(request: Request) {
     const data = await request.json().catch(() => null);
     const name = typeof data?.name === "string" ? data.name.trim() : "";
@@ -10,18 +8,28 @@ export async function POST(request: Request) {
         ? data.mobile_number.replace(/\s/g, "")
         : "";
     const attribution = Object.fromEntries(UTM_FIELDS.map(field => [
-        field, typeof data?.[field] === "string" ? data[field].trim() : "",
+        field, typeof data?.[field] === "string" ? data[field].trim().slice(0, 500) : "",
     ]));
 
-    if (name.length < 2 || !/^\+91\d{10}$/.test(mobile)) {
+    if (name.length < 2 || name.length > 150 || !/^\+91\d{10}$/.test(mobile)) {
         return Response.json({ message: "Enter a valid name and mobile number." }, { status: 400 });
     }
 
+    const apiBaseUrl = process.env.PHOENIX_LEADS_API_BASE_URL ??
+        (process.env.NODE_ENV === "development" ? "http://localhost:8000/api/v1" : "");
+    if (!apiBaseUrl) {
+        return Response.json({ message: "Online enquiries are temporarily unavailable." }, { status: 503 });
+    }
+
     try {
-        const response = await fetch(appsScriptUrl, {
+        const response = await fetch(`${apiBaseUrl.replace(/\/+$/, "")}/phoenix-fitness/branch/register`, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+                "Content-Type": "application/json",
+                "X-Client-Key": process.env.PHOENIX_LEADS_CLIENT_KEY || "phoenix_fitness",
+            },
             body: JSON.stringify({
+                requestId: crypto.randomUUID(),
                 name,
                 mobile_number: mobile,
                 branch: NALLURHALLI.name,
@@ -32,11 +40,12 @@ export async function POST(request: Request) {
         });
         const result = await response.json();
 
-        if (response.ok && result?.ok === true) {
+        if (response.ok && result?.success === true) {
             return Response.json({ ok: true });
         }
+        console.error("Phoenix Fitness branch intake rejected the submission:", response.status);
     } catch (error) {
-        console.error("Apps Script lead submission failed:", error);
+        console.error("Phoenix Fitness branch intake request failed:", error);
     }
 
     return Response.json(
