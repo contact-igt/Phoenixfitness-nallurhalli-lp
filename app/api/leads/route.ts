@@ -4,6 +4,7 @@ import { UTM_FIELDS } from "@/app/data/utm";
 export async function POST(request: Request) {
     const data = await request.json().catch(() => null);
     const name = typeof data?.name === "string" ? data.name.trim() : "";
+    const email = typeof data?.email === "string" ? data.email.trim().toLowerCase() : "";
     const mobile = typeof data?.mobile_number === "string"
         ? data.mobile_number.replace(/\s/g, "")
         : "";
@@ -11,8 +12,9 @@ export async function POST(request: Request) {
         field, typeof data?.[field] === "string" ? data[field].trim().slice(0, 500) : "",
     ]));
 
-    if (name.length < 2 || name.length > 150 || !/^\+91\d{10}$/.test(mobile)) {
-        return Response.json({ message: "Enter a valid name and mobile number." }, { status: 400 });
+    if (name.length < 2 || name.length > 150 || email.length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+91\d{10}$/.test(mobile)) {
+        return Response.json({ message: "Enter a valid name, email, and mobile number." }, { status: 400 });
     }
 
     const apiBaseUrl = process.env.PHOENIX_LEADS_API_BASE_URL ??
@@ -31,6 +33,7 @@ export async function POST(request: Request) {
             body: JSON.stringify({
                 requestId: crypto.randomUUID(),
                 name,
+                email,
                 mobile_number: mobile,
                 branch: NALLURHALLI.name,
                 ...attribution,
