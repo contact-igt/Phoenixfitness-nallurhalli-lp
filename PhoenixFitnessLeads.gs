@@ -5,7 +5,7 @@ const BRANCH_TABS = {
 };
 
 const HEADERS = [
-  'Timestamp', 'Name', 'Mobile Number', 'Branch', 'UTM Source',
+  'Timestamp', 'Name', 'Email', 'Mobile Number', 'Branch', 'UTM Source',
   'UTM Medium', 'UTM Campaign', 'UTM Term', 'UTM Content', 'UTM ID',
 ];
 
@@ -25,6 +25,7 @@ function setupHeaders() {
     branches.forEach(function (branch) {
       const sheet = getOrCreateTab(spreadsheet, branch);
       ensureHeaders(sheet);
+      sheet.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm:ss');
       ensureRequestIdColumn(sheet).setFontWeight('bold');
       sheet.hideColumns(11);
     });
@@ -61,14 +62,17 @@ function doPost(e) {
   }
 
   const name = stringValue(data?.name);
+  const email = stringValue(data?.email).toLowerCase();
   const mobile = stringValue(data?.mobile_number).replace(/\s/g, '');
   const branchKey = stringValue(data?.branch).toLowerCase();
   if (!Object.prototype.hasOwnProperty.call(BRANCH_TABS, branchKey)) {
     return reply({ ok: false, error: 'Invalid or missing branch' });
   }
 
-  if (name.length < 2 || !/^\+91\d{10}$/.test(mobile)) {
-    return reply({ ok: false, error: 'Invalid name or mobile number' });
+  if (name.length < 2 || email.length > 254 ||
+      (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) ||
+      !/^\+91\d{10}$/.test(mobile)) {
+    return reply({ ok: false, error: 'Invalid name, email, or mobile number' });
   }
 
   const branch = BRANCH_TABS[branchKey];
@@ -90,6 +94,7 @@ function doPost(e) {
         throw new Error('Run setupHeaders before accepting leads.');
       }
       ensureHeaders(sheet);
+      sheet.getRange('A2:A').setNumberFormat('dd/MM/yyyy HH:mm:ss');
       if (requestId) {
         ensureRequestIdColumn(sheet);
         const lastRow = sheet.getLastRow();
@@ -99,9 +104,10 @@ function doPost(e) {
         }
       }
       sheet.appendRow([
-        timestamp, sheetText(name), sheetText(mobile), branch,
+        timestamp, sheetText(name), sheetText(email), sheetText(mobile), branch,
         sheetText(source), ...extraUtm, requestId,
       ]);
+      sheet.getRange(sheet.getLastRow(), 1).setNumberFormat('dd/MM/yyyy HH:mm:ss');
     });
     return reply({ ok: true });
   } catch (error) {

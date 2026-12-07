@@ -12,6 +12,7 @@ import styles from './styles.module.css';
 
 const formSchema = z.object({
     name: z.string().min(2, { message: "Name must be at least 2 characters." }),
+    email: z.string().trim().email({ message: "Enter a valid email address." }).max(254),
     phone: z.string().regex(/^[0-9]{10}$/, { message: "Phone number must be 10 digits." }),
 });
 
@@ -54,6 +55,7 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
             }));
             const payload = {
                 name: data.name.trim(),
+                email: data.email.trim(),
                 mobile_number: `+91 ${data.phone}`,
                 branch: NALLURHALLI.name,
                 ...attribution,
@@ -114,11 +116,26 @@ function LeadFormInner({ title = "Get your chance to start your free trial", sho
                         {...register("name")}
                         type="text"
                         placeholder="NAME"
+                        autoComplete="name"
                         className={styles.input}
                         disabled={isLoading}
                     />
                     {errors.name && (
                         <p className={styles.errorText}>{errors.name.message}</p>
+                    )}
+                </div>
+
+                <div className={styles.inputGroup}>
+                    <input
+                        {...register("email")}
+                        type="email"
+                        placeholder="EMAIL"
+                        autoComplete="email"
+                        className={styles.input}
+                        disabled={isLoading}
+                    />
+                    {errors.email && (
+                        <p className={styles.errorText}>{errors.email.message}</p>
                     )}
                 </div>
 

@@ -5,9 +5,14 @@ import { motion } from 'framer-motion';
 import { CheckCircle, Home, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import styles from './styles.module.css';
+import Script from 'next/script';
 
 export default function ThankYouPage() {
     return (
+        <>
+        <Script id="lead-submission-event" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'lead_submission' });`}
+        </Script>
         <div className={styles.container}>
             {/* Background gradient */}
             <div className={styles.background}>
@@ -111,5 +116,6 @@ export default function ThankYouPage() {
                 </motion.div>
             </motion.div>
         </div>
+        </>
     );
 }
