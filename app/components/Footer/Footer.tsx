@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import Image from 'next/image';
 import { Instagram, Facebook, Youtube, Mail, Phone } from 'lucide-react';
@@ -64,7 +64,7 @@ export default function Footer() {
                             </li>
                             <li className={styles.contactItem}>
                                 <Phone size={16} />
-                                <a href="tel:+919880537297">+91 98805 37297</a>
+                                <a href="tel:+919886665597">+91 98866 65597</a>
                             </li>
                         </ul>
                     </div>
