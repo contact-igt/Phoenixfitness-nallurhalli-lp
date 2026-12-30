@@ -7,6 +7,8 @@ import Navigation from './components/Navigation/Navigation';
 import Footer from './components/Footer/Footer';
 import Hero from './components/Hero/Hero';
 import Pricing from './components/Pricing/Pricing';
+import RaceSimulation from './components/RaceSimulation/RaceSimulation';
+import RaceTraining from './components/RaceTraining/RaceTraining';
 import SuccessSteps from './components/SuccessSteps/SuccessSteps';
 import Transformations from './components/Transformations/Transformations';
 import Gallery from './components/Gallery/Gallery';
@@ -26,6 +28,10 @@ export default function Home() {
       <Hero />
 
       <Pricing />
+
+      <RaceSimulation />
+
+      <RaceTraining />
 
       <Transformations />
 

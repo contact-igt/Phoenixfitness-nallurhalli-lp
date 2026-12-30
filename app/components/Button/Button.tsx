@@ -53,6 +53,8 @@ export default function Button({
         <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            // whileTap makes the wrapper focusable; keep only the link/button inside as a tab stop
+            tabIndex={-1}
             className={`${styles.motionWrapper} ${isFullWidth ? styles.fullWidth : ''}`}
         >
             {isAnchor ? (

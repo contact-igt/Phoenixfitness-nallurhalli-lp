@@ -1,0 +1,258 @@
+.section {
+    padding-bottom: 5rem;
+    scroll-margin-top: 5rem;
+    background-color: rgb(9, 9, 11);
+}
+
+/* Full-width banner */
+.banner {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: 4.5rem;
+    background-color: #BB0D06;
+}
+
+.checkers {
+    --square: 0.75rem;
+    flex: 0 0 calc(var(--square) * 8);
+    background-color: rgb(9, 9, 11);
+    background-image: conic-gradient(white 25%, transparent 0 50%, white 0 75%, transparent 0);
+    background-size: calc(var(--square) * 2) calc(var(--square) * 2);
+}
+
+.bannerText {
+    align-self: center;
+    padding: 1rem 0;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.125rem, 3.5vw, 2.25rem);
+    font-style: italic;
+    line-height: 1.15;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+    color: white;
+}
+
+/* Same width as the pricing section above */
+.container {
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding-top: 5rem;
+    text-align: center;
+}
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.75rem, 11vw, 6rem);
+    font-style: italic;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.headingSolid {
+    color: white;
+}
+
+.headingOutline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.9);
+}
+
+.headingAccent {
+    color: #BB0D06;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    list-style: none;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 0.5rem;
+    background-color: rgb(24, 24, 27);
+    border: 1px solid rgb(39, 39, 42);
+    border-radius: 0.125rem;
+}
+
+.statValue {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1;
+    color: white;
+    white-space: nowrap;
+}
+
+.statUnit {
+    font-size: 0.45em;
+    color: #BB0D06;
+}
+
+.statLabel {
+    font-size: 0.625rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgb(161, 161, 170);
+}
+
+.formula {
+    margin: 4rem 0 2.5rem;
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(1.25rem, 3.5vw, 2rem);
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-wrap: balance;
+    text-transform: uppercase;
+    color: white;
+}
+
+/* Station cards */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    list-style: none;
+}
+
+.card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 15rem;
+    padding: 1.75rem;
+    overflow: hidden;
+    background-color: rgb(24, 24, 27);
+    border-top: 2px solid #BB0D06;
+    border-radius: 0.125rem;
+}
+
+.runLabel {
+    font-size: 0.6875rem;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #BB0D06;
+}
+
+.icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 1.75rem 0 1.25rem;
+    color: white;
+}
+
+.stationName {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: white;
+}
+
+.target {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgb(161, 161, 170);
+}
+
+.stationNumber {
+    position: absolute;
+    right: 0.75rem;
+    bottom: -1.25rem;
+    z-index: -1;
+    font-family: 'Anton', sans-serif;
+    font-size: 9rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.06);
+    pointer-events: none;
+}
+
+.ctaWrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 4rem;
+}
+
+@media (min-width: 640px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat {
+        padding: 2rem 1rem;
+    }
+
+    .statLabel {
+        font-size: 0.75rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .intro {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 3rem;
+        text-align: left;
+    }
+
+    /* Keep each headline phrase on one line beside the stats */
+    .heading {
+        font-size: clamp(4rem, 7vw, 6rem);
+    }
+
+    .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .section {
+        padding-bottom: 4rem;
+    }
+
+    .banner {
+        gap: 0.75rem;
+    }
+
+    .checkers {
+        --square: 0.5rem;
+        flex-basis: calc(var(--square) * 4);
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .intro {
+        padding-top: 4rem;
+    }
+}
