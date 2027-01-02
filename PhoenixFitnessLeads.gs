@@ -2,6 +2,8 @@ const BRANCH_TABS = {
   nallurhalli: 'Nallurhalli',
   kannamangala: 'Kannamangala',
   'budegere cross': 'Budegere Cross',
+  'hope farm': 'Hope Farm',
+  'yello living': 'Yello Living',
 };
 
 const HEADERS = [
@@ -34,13 +36,11 @@ function setupHeaders() {
     ensureHeaders(allLeads);
     const view = allLeads.getRange('A2');
     const currentFormula = view.getFormula();
-    if (/^=LET\(leads,VSTACK\(/i.test(currentFormula) &&
-        /,1,FALSE\),""\)\)$/i.test(currentFormula)) {
-      view.setFormula(currentFormula.replace(/,1,FALSE\),""\)\)$/i, ',1,TRUE),""))'));
-    } else if (!currentFormula) {
-      if (allLeads.getLastRow() > 1) {
-        throw new Error('Move the existing All Leads data before running setup.');
-      }
+    const generated = /^=LET\(leads,VSTACK\(/i.test(currentFormula);
+    if (!currentFormula && allLeads.getLastRow() > 1) {
+      throw new Error('Move the existing All Leads data before running setup.');
+    }
+    if (!currentFormula || generated) {
       const ranges = branches.map(function (branch) {
         return "'" + branch + "'!A2:J";
       });

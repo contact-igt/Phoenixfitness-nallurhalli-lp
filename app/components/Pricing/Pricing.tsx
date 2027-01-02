@@ -121,7 +121,7 @@ export default function Pricing() {
                     ))}
                 </div>
                 <div className={styles.ctaWrapper}>
-                    <Button href="#hero-form" size="lg">
+                    <Button href="/summer-offer" size="lg">
                         Claim Your Summer Offer
                     </Button>
                 </div>

@@ -5,12 +5,12 @@ import { Instagram, Facebook, Youtube, Mail, Phone } from 'lucide-react';
 import Button from '../Button/Button';
 import styles from './styles.module.css';
 
-export default function Footer() {
+export default function Footer({ sectionBase = '' }: { sectionBase?: string }) {
     return (
         <footer className={styles.footer}>
             <div className={styles.ctaSection}>
                 <h2 className={styles.ctaHeading}>Ready to start your <br /> transformation?</h2>
-                <Button href="#hero-form" size="lg" variant="primary">
+                <Button href={`${sectionBase}#hero-form`} size="lg" variant="primary">
                     Claim Your Free Trial
                 </Button>
             </div>
@@ -45,16 +45,16 @@ export default function Footer() {
                     <div className={styles.linksSection}>
                         <h5 className={styles.sectionTitle}>Navigation</h5>
                         <ul className={styles.linksList}>
-                            <li><a href="#locations" className={styles.link}>Other Branches</a></li>
-                            <li><a href="#pricing" className={styles.link}>2025 Offers</a></li>
-                            <li><a href="#transformations" className={styles.link}>Member Success</a></li>
+                            <li><a href={`${sectionBase}#locations`} className={styles.link}>Other Branches</a></li>
+                            <li><a href={`${sectionBase}#pricing`} className={styles.link}>2025 Offers</a></li>
+                            <li><a href={`${sectionBase}#transformations`} className={styles.link}>Member Success</a></li>
                         </ul>
                     </div>
                     <div className={styles.contactSection}>
                         <h5 className={styles.sectionTitle}>Support</h5>
                         <ul className={styles.contactList}>
                             <li className={styles.contactItem}>
-                                <a href="#locations" className={styles.link} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
+                                <a href={`${sectionBase}#locations`} className={styles.link} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem' }}>
                                     NALLURHALLI
                                 </a>
                             </li>

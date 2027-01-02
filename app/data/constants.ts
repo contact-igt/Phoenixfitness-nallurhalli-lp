@@ -97,3 +97,13 @@ export const TRANSFORMATIONS: Transformation[] = [
   { id: 2, name: 'Vijay', result: 'Strength & Muscle Gain', url: '/videos/transformation2.mp4' },
   { id: 3, name: 'Dev', result: '10 Months, Real Strength Gains', url: '/videos/dev-testimonial.mp4', poster: '/assets/dev-testimonial.png' },
 ];
+
+// sessionStorage key that tells the thank-you page which branch was chosen.
+export const LEAD_BRANCH_KEY = 'lead_branch';
+
+// Branches offered on the enquiry forms, in display order. The lead sheet rejects a name it does
+// not know, so every entry needs a matching row in BRANCH_TABS in PhoenixFitnessLeads.gs.
+export const TRIAL_BRANCHES: string[] = ['Kannamangala', 'Budigere', 'Hope Farm', 'Yello Living', NALLURHALLI.name];
+
+// Names the lead sheet and backend already use where they differ from what visitors see.
+export const INTAKE_BRANCH_NAMES: Record<string, string> = { Budigere: 'Budegere Cross' };

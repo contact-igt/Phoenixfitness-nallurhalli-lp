@@ -1,4 +1,4 @@
-import { NALLURHALLI } from "@/app/data/constants";
+import { INTAKE_BRANCH_NAMES, TRIAL_BRANCHES } from "@/app/data/constants";
 import { UTM_FIELDS } from "@/app/data/utm";
 
 export async function POST(request: Request) {
@@ -8,6 +8,7 @@ export async function POST(request: Request) {
     const mobile = typeof data?.mobile_number === "string"
         ? data.mobile_number.replace(/\s/g, "")
         : "";
+    const branch = typeof data?.branch === "string" ? data.branch.trim() : "";
     const attribution = Object.fromEntries(UTM_FIELDS.map(field => [
         field, typeof data?.[field] === "string" ? data[field].trim().slice(0, 500) : "",
     ]));
@@ -15,6 +16,9 @@ export async function POST(request: Request) {
     if (name.length < 2 || name.length > 150 || email.length > 254 ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\+91\d{10}$/.test(mobile)) {
         return Response.json({ message: "Enter a valid name, email, and mobile number." }, { status: 400 });
+    }
+    if (!TRIAL_BRANCHES.includes(branch)) {
+        return Response.json({ message: "Select a valid branch." }, { status: 400 });
     }
 
     const apiBaseUrl = process.env.PHOENIX_LEADS_API_BASE_URL ??
@@ -35,7 +39,7 @@ export async function POST(request: Request) {
                 name,
                 email,
                 mobile_number: mobile,
-                branch: NALLURHALLI.name,
+                branch: INTAKE_BRANCH_NAMES[branch] ?? branch,
                 ...attribution,
                 utm_source: attribution.utm_source || "website",
             }),

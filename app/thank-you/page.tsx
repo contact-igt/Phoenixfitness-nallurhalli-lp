@@ -1,13 +1,25 @@
 'use client';
 
-import React from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, Home, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import styles from './styles.module.css';
 import Script from 'next/script';
+import { LEAD_BRANCH_KEY, NALLURHALLI, TRIAL_BRANCHES } from '@/app/data/constants';
+
+function chosenBranch() {
+    try {
+        const branch = sessionStorage.getItem(LEAD_BRANCH_KEY);
+        return branch && TRIAL_BRANCHES.includes(branch) ? branch : NALLURHALLI.name;
+    } catch {
+        return NALLURHALLI.name;
+    }
+}
 
 export default function ThankYouPage() {
+    const branch = useSyncExternalStore(() => () => {}, chosenBranch, () => NALLURHALLI.name);
+
     return (
         <>
         <Script id="lead-submission-event" strategy="afterInteractive">
@@ -54,7 +66,7 @@ export default function ThankYouPage() {
                     transition={{ delay: 0.4 }}
                     className={styles.subheading}
                 >
-                    Phoenix Fitness – Nallurhalli, Bengaluru
+                    Phoenix Fitness – {branch}, Bengaluru
                 </motion.p>
 
                 {/* Message */}
@@ -64,7 +76,7 @@ export default function ThankYouPage() {
                     transition={{ delay: 0.5 }}
                     className={styles.message}
                 >
-                    <p>Thanks for your enquiry. Our Nallurhalli team will contact you to discuss the next steps.</p>
+                    <p>Thanks for your enquiry. Our {branch} team will contact you to discuss the next steps.</p>
                     <p>If you&apos;re interested in a one-day free trial, our team can help you arrange your visit.</p>
                 </motion.div>
 
@@ -81,7 +93,7 @@ export default function ThankYouPage() {
                             <div className={styles.stepNumber}>1</div>
                             <div className={styles.stepContent}>
                                 <h3>Hear From Our Team</h3>
-                                <p>The Nallurhalli team will follow up on your enquiry.</p>
+                                <p>The {branch} team will follow up on your enquiry.</p>
                             </div>
                         </div>
                         <div className={styles.step}>
@@ -95,7 +107,7 @@ export default function ThankYouPage() {
                             <div className={styles.stepNumber}>3</div>
                             <div className={styles.stepContent}>
                                 <h3>Plan Your Visit</h3>
-                                <p>Arrange a visit to Phoenix Fitness at Nallurhalli.</p>
+                                <p>Arrange a visit to Phoenix Fitness at {branch}.</p>
                             </div>
                         </div>
                     </div>
